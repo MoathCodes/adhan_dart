@@ -101,50 +101,56 @@ void main() {
 
       expect(adjusted, isA<MoonsightingCommittee>());
       expect(adjusted.madhab, Madhab.hanafi);
-      expect(adjusted.fajrAngle, CalculationMethod.moonsightingCommittee.fajrAngle);
-    });
-
-    test('fromJson with preset name and custom adjustments restores overrides', () {
-      final json = {
-        'method': 'MoonsightingCommittee',
-        'fajrAngle': 18.0,
-        'ishaAngle': 18.0,
-        'ishaInterval': null,
-        'maghribAngle': null,
-        'madhab': Madhab.hanafi.name,
-        'highLatitudeRule': HighLatitudeRule.middleOfTheNight.name,
-        'adjustments': {
-          Prayer.fajr.name: 5,
-          Prayer.sunrise.name: 0,
-          Prayer.dhuhr.name: 0,
-          Prayer.asr.name: 0,
-          Prayer.maghrib.name: 0,
-          Prayer.isha.name: -3,
-        },
-        'methodAdjustments': {
-          Prayer.fajr.name: 0,
-          Prayer.sunrise.name: 0,
-          Prayer.dhuhr.name: 5,
-          Prayer.asr.name: 0,
-          Prayer.maghrib.name: 3,
-          Prayer.isha.name: 0,
-        },
-        'polarCircleResolution': PolarCircleResolution.aqrabBalad.name,
-        'rounding': Rounding.nearest.name,
-        'shafaq': Shafaq.general.name,
-      };
-
-      final restored = CalculationMethod.fromJson(json);
-
-      expect(restored, isA<MoonsightingCommittee>());
-      expect(restored.madhab, Madhab.hanafi);
-      expect(restored.adjustments[Prayer.fajr], 5);
-      expect(restored.adjustments[Prayer.isha], -3);
       expect(
-        restored.polarCircleResolution,
-        PolarCircleResolution.aqrabBalad,
+        adjusted.fajrAngle,
+        CalculationMethod.moonsightingCommittee.fajrAngle,
       );
     });
+
+    test(
+      'fromJson with preset name and custom adjustments restores overrides',
+      () {
+        final json = {
+          'method': 'MoonsightingCommittee',
+          'fajrAngle': 18.0,
+          'ishaAngle': 18.0,
+          'ishaInterval': null,
+          'maghribAngle': null,
+          'madhab': Madhab.hanafi.name,
+          'highLatitudeRule': HighLatitudeRule.middleOfTheNight.name,
+          'adjustments': {
+            Prayer.fajr.name: 5,
+            Prayer.sunrise.name: 0,
+            Prayer.dhuhr.name: 0,
+            Prayer.asr.name: 0,
+            Prayer.maghrib.name: 0,
+            Prayer.isha.name: -3,
+          },
+          'methodAdjustments': {
+            Prayer.fajr.name: 0,
+            Prayer.sunrise.name: 0,
+            Prayer.dhuhr.name: 5,
+            Prayer.asr.name: 0,
+            Prayer.maghrib.name: 3,
+            Prayer.isha.name: 0,
+          },
+          'polarCircleResolution': PolarCircleResolution.aqrabBalad.name,
+          'rounding': Rounding.nearest.name,
+          'shafaq': Shafaq.general.name,
+        };
+
+        final restored = CalculationMethod.fromJson(json);
+
+        expect(restored, isA<MoonsightingCommittee>());
+        expect(restored.madhab, Madhab.hanafi);
+        expect(restored.adjustments[Prayer.fajr], 5);
+        expect(restored.adjustments[Prayer.isha], -3);
+        expect(
+          restored.polarCircleResolution,
+          PolarCircleResolution.aqrabBalad,
+        );
+      },
+    );
 
     test('copyWith clears ishaInterval and maghribAngle', () {
       final cleared = CalculationMethod.ummAlQura.copyWith(
@@ -175,7 +181,10 @@ void main() {
 
       expect(restored, isA<MuslimWorldLeague>());
       expect(restored.adjustments[Prayer.fajr], 7);
-      expect(restored.adjustments[Prayer.sunrise], preset.adjustments[Prayer.sunrise]);
+      expect(
+        restored.adjustments[Prayer.sunrise],
+        preset.adjustments[Prayer.sunrise],
+      );
       expect(restored.methodAdjustments[Prayer.dhuhr], 9);
       expect(
         restored.methodAdjustments[Prayer.fajr],

@@ -174,21 +174,35 @@ void main() {
         ),
       );
 
-      expect(pt.nextPrayer(time: pt.fajr.subtract(const Duration(minutes: 1))),
-          Prayer.fajr);
+      expect(
+        pt.nextPrayer(time: pt.fajr.subtract(const Duration(minutes: 1))),
+        Prayer.fajr,
+      );
       expect(pt.nextPrayer(time: pt.fajr), Prayer.sunrise);
-      expect(pt.nextPrayer(time: pt.fajr.add(const Duration(minutes: 1))),
-          Prayer.sunrise);
-      expect(pt.nextPrayer(time: pt.sunrise.add(const Duration(minutes: 1))),
-          Prayer.dhuhr);
-      expect(pt.nextPrayer(time: pt.dhuhr.add(const Duration(minutes: 1))),
-          Prayer.asr);
-      expect(pt.nextPrayer(time: pt.asr.add(const Duration(minutes: 1))),
-          Prayer.maghrib);
-      expect(pt.nextPrayer(time: pt.maghrib.add(const Duration(minutes: 1))),
-          Prayer.isha);
-      expect(pt.nextPrayer(time: pt.isha.add(const Duration(minutes: 1))),
-          Prayer.fajrAfter);
+      expect(
+        pt.nextPrayer(time: pt.fajr.add(const Duration(minutes: 1))),
+        Prayer.sunrise,
+      );
+      expect(
+        pt.nextPrayer(time: pt.sunrise.add(const Duration(minutes: 1))),
+        Prayer.dhuhr,
+      );
+      expect(
+        pt.nextPrayer(time: pt.dhuhr.add(const Duration(minutes: 1))),
+        Prayer.asr,
+      );
+      expect(
+        pt.nextPrayer(time: pt.asr.add(const Duration(minutes: 1))),
+        Prayer.maghrib,
+      );
+      expect(
+        pt.nextPrayer(time: pt.maghrib.add(const Duration(minutes: 1))),
+        Prayer.isha,
+      );
+      expect(
+        pt.nextPrayer(time: pt.isha.add(const Duration(minutes: 1))),
+        Prayer.fajrAfter,
+      );
     });
   });
 

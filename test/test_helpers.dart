@@ -73,11 +73,7 @@ void expectLocalTime(
   String expected, {
   String? reason,
 }) {
-  expect(
-    formatLocalPrayerTime(actualUtc, location),
-    expected,
-    reason: reason,
-  );
+  expect(formatLocalPrayerTime(actualUtc, location), expected, reason: reason);
 }
 
 CalculationMethod parseFixtureParams(Map<String, dynamic> params) {
@@ -110,13 +106,13 @@ CalculationMethod parseFixtureParams(Map<String, dynamic> params) {
     'TwilightAngle' => method.copyWith(
       highLatitudeRule: HighLatitudeRule.twilightAngle,
     ),
-    _ => method.copyWith(
-      highLatitudeRule: HighLatitudeRule.middleOfTheNight,
-    ),
+    _ => method.copyWith(highLatitudeRule: HighLatitudeRule.middleOfTheNight),
   };
 
   // Golden fixtures assume adhan-js default (unresolved).
-  return method.copyWith(polarCircleResolution: PolarCircleResolution.unresolved);
+  return method.copyWith(
+    polarCircleResolution: PolarCircleResolution.unresolved,
+  );
 }
 
 DateTime parseFixtureDate(String dateStr) {

@@ -81,14 +81,14 @@ void main() {
 
       final transit =
           Astronomical.correctedTransit(
-                m0,
-                longitude,
-                theta,
-                alpha2,
-                alpha1,
-                alpha3,
-              ) /
-              24;
+            m0,
+            longitude,
+            theta,
+            alpha2,
+            alpha1,
+            alpha3,
+          ) /
+          24;
 
       expect(transit, closeTo(0.8198, 1e-4));
 
@@ -99,19 +99,19 @@ void main() {
 
       final rise =
           Astronomical.correctedHourAngle(
-                m0,
-                -0.5667,
-                coordinates,
-                false,
-                theta,
-                alpha2,
-                alpha1,
-                alpha3,
-                delta2,
-                delta1,
-                delta3,
-              ) /
-              24;
+            m0,
+            -0.5667,
+            coordinates,
+            false,
+            theta,
+            alpha2,
+            alpha1,
+            alpha3,
+            delta2,
+            delta1,
+            delta3,
+          ) /
+          24;
       expect(rise, closeTo(0.51766, 1e-4));
     });
 
@@ -174,10 +174,7 @@ void main() {
     });
 
     test('solar times stay continuous across a year near the IDL', () {
-      final coordinates = Coordinates(
-        42.74674252600066,
-        177.2401196144623,
-      );
+      final coordinates = Coordinates(42.74674252600066, 177.2401196144623);
       final solarTimes = <SolarTime>[];
       for (var i = 0; i <= 365; i++) {
         final date = DateTime.utc(2025, 11, 1).add(Duration(days: i));
@@ -187,18 +184,9 @@ void main() {
       for (var i = 1; i < solarTimes.length; i++) {
         final time = solarTimes[i];
         final previousTime = solarTimes[i - 1];
-        expect(
-          (time.transit - previousTime.transit).abs(),
-          lessThan(1 / 60),
-        );
-        expect(
-          (time.sunrise - previousTime.sunrise).abs(),
-          lessThan(2 / 60),
-        );
-        expect(
-          (time.sunset - previousTime.sunset).abs(),
-          lessThan(2 / 60),
-        );
+        expect((time.transit - previousTime.transit).abs(), lessThan(1 / 60));
+        expect((time.sunrise - previousTime.sunrise).abs(), lessThan(2 / 60));
+        expect((time.sunset - previousTime.sunset).abs(), lessThan(2 / 60));
       }
     });
 

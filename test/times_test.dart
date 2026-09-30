@@ -28,17 +28,15 @@ void main() {
     return;
   }
 
-  for (final file in fixtureDir
-      .listSync()
-      .whereType<File>()
-      .where((f) => f.path.endsWith('.json'))) {
+  for (final file in fixtureDir.listSync().whereType<File>().where(
+    (f) => f.path.endsWith('.json'),
+  )) {
     _registerFixtureTests(file);
   }
 }
 
 void _registerFixtureTests(File file) {
-  final data =
-      jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+  final data = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
   final params = data['params'] as Map<String, dynamic>;
   final times = data['times'] as List<dynamic>;
   final variance = (data['variance'] as num?)?.toInt() ?? 1;

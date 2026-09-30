@@ -150,8 +150,7 @@ sealed class CalculationMethod with EquatableMixin {
     final nextMadhab = madhab ?? this.madhab;
     final nextHighLatitudeRule = highLatitudeRule ?? this.highLatitudeRule;
     final nextAdjustments = adjustments ?? this.adjustments;
-    final nextMethodAdjustments =
-        methodAdjustments ?? this.methodAdjustments;
+    final nextMethodAdjustments = methodAdjustments ?? this.methodAdjustments;
     final nextPolarCircleResolution =
         polarCircleResolution ?? this.polarCircleResolution;
     final nextRounding = rounding ?? this.rounding;
@@ -424,14 +423,12 @@ sealed class CalculationMethod with EquatableMixin {
       final preset = _presetMethods[methodName]!;
       final adjustmentsOverride = json.containsKey('adjustments')
           ? (json['adjustments'] as Map<String, dynamic>).map(
-              (key, value) =>
-                  MapEntry(Prayer.values.byName(key), value as int),
+              (key, value) => MapEntry(Prayer.values.byName(key), value as int),
             )
           : null;
       final methodAdjustmentsOverride = json.containsKey('methodAdjustments')
           ? (json['methodAdjustments'] as Map<String, dynamic>).map(
-              (key, value) =>
-                  MapEntry(Prayer.values.byName(key), value as int),
+              (key, value) => MapEntry(Prayer.values.byName(key), value as int),
             )
           : null;
 

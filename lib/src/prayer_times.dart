@@ -456,8 +456,9 @@ class PrayerTimes {
         roundToMinutes,
         calculationMethod.rounding,
       ),
-      estimatedPrayers:
-          estimated.isEmpty ? const {} : Set<Prayer>.unmodifiable(estimated),
+      estimatedPrayers: estimated.isEmpty
+          ? const {}
+          : Set<Prayer>.unmodifiable(estimated),
     );
   }
 
