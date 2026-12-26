@@ -120,6 +120,25 @@ sealed class CalculationMethod with EquatableMixin {
     shafaq,
   ];
 
+  /// Throws an [ArgumentError] when prayer times cannot be calculated from
+  /// these parameters. [other] fails until its angles are filled in.
+  void validate() {
+    if (!(fajrAngle > 0 && fajrAngle <= 30)) {
+      throw ArgumentError(
+        'Fajr angle must be between 0 and 30 degrees, got $fajrAngle',
+      );
+    }
+    final interval = ishaInterval ?? 0;
+    if (interval < 0) {
+      throw ArgumentError('Isha interval must be positive, got $interval');
+    }
+    if (interval == 0 && !(ishaAngle > 0 && ishaAngle <= 30)) {
+      throw ArgumentError(
+        'Isha angle must be between 0 and 30 degrees when not using interval, got $ishaAngle',
+      );
+    }
+  }
+
   /// Creates a copy of this CalculationMethod with the given fields replaced.
   ///
   /// Preserves the runtime type: preset subclasses stay the same subclass

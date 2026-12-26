@@ -54,3 +54,5 @@
 - Utility extensions (`getCurrentPrayer`, `getNextPrayer`, `timeUntilNextPrayer`) delegate to `PrayerTimes` and include sunrise / `fajrAfter` in the chain.
 - `estimatedPrayers`, `ishaBefore`, and `fajrAfter` included in `PrayerTimes` equality.
 - Coordinate validation throws consistently (constructor, `fromJson`, `Qibla.qibla`).
+- The high-latitude limit no longer shortens a fixed Isha interval (Umm al-Qura, Qatar), matching adhan-js. With `twilightAngle`, Isha was placed at Maghrib.
+- `DateTime.dayOfYear` counts calendar days, so it is right during daylight-saving time.

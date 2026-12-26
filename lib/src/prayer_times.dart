@@ -334,11 +334,15 @@ class PrayerTimes {
       fajrAfterTime = safeFajrAfter;
     }
 
+    // A fixed interval after maghrib is the method's own ruling, so the
+    // high-latitude limit applies only to angle-based isha (as in adhan-js).
+    final hasIshaInterval = (calculationMethod.ishaInterval ?? 0) > 0;
+
     final safeIsha = computeSafeIsha(sunsetTime, nightSeconds);
     if (ishaTime == null || !ishaTime.isAfter(maghribTime)) {
       ishaTime = safeIsha;
       estimated.add(Prayer.isha);
-    } else if (safeIsha.isBefore(ishaTime)) {
+    } else if (!hasIshaInterval && safeIsha.isBefore(ishaTime)) {
       ishaTime = safeIsha;
       estimated.add(Prayer.isha);
     }
@@ -349,7 +353,7 @@ class PrayerTimes {
     );
     if (ishaBeforeTime == null || !ishaBeforeTime.isAfter(sunsetBeforeTime)) {
       ishaBeforeTime = safeIshaBefore;
-    } else if (safeIshaBefore.isBefore(ishaBeforeTime)) {
+    } else if (!hasIshaInterval && safeIshaBefore.isBefore(ishaBeforeTime)) {
       ishaBeforeTime = safeIshaBefore;
     }
 
@@ -486,23 +490,7 @@ class PrayerTimes {
         'Longitude must be between -180 and 180 degrees, got ${coordinates.longitude}',
       );
     }
-    if (method.fajrAngle <= 0 || method.fajrAngle > 30) {
-      throw ArgumentError(
-        'Fajr angle must be between 0 and 30 degrees, got ${method.fajrAngle}',
-      );
-    }
-    if (method.ishaInterval == null || method.ishaInterval! <= 0) {
-      if (method.ishaAngle <= 0 || method.ishaAngle > 30) {
-        throw ArgumentError(
-          'Isha angle must be between 0 and 30 degrees when not using interval, got ${method.ishaAngle}',
-        );
-      }
-    }
-    if (method.ishaInterval != null && method.ishaInterval! < 0) {
-      throw ArgumentError(
-        'Isha interval must be positive, got ${method.ishaInterval}',
-      );
-    }
+    method.validate();
   }
 
   /// Convenience accessor for Sunnah times

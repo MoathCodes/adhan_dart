@@ -69,8 +69,13 @@ extension CoordinatesExtension on Coordinates {
 extension DateTimeExtensions on DateTime {
   /// Returns the day of year (1-based, calendar-safe).
   int get dayOfYear {
-    final diff = difference(DateTime(year, 1, 1, 0, 0));
-    return diff.inDays + 1; // 1st Jan should be day 1
+    // Counted in UTC so a daylight-saving change cannot drop a day.
+    return DateTime.utc(
+          year,
+          month,
+          day,
+        ).difference(DateTime.utc(year)).inDays +
+        1;
   }
 
   /// Adds [days] days and returns a new `DateTime`.
