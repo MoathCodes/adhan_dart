@@ -44,14 +44,21 @@ void main() {
       calculationMethod: CalculationMethod.muslimWorldLeague,
     );
     expect(tromso(19).asr, DateTime.utc(2026, 1, 19, 10, 56));
+    // The sun's centre stays below the horizon on the 16th: no true shadow.
+    expect(tromso(16).estimatedPrayers, contains(Prayer.asr));
+    expect(tromso(21).estimatedPrayers, isNot(contains(Prayer.asr)));
   });
 
   test('days with a higher sun keep the reference calculation', () {
-    final oslo = PrayerTimes(
+    PrayerTimes oslo(Map<Prayer, int> adjustments) => PrayerTimes(
       coordinates: Coordinates(59.91, 10.75),
       date: DateTime.utc(2026, 12, 21),
-      calculationMethod: CalculationMethod.muslimWorldLeague,
+      calculationMethod: CalculationMethod.muslimWorldLeague.copyWith(
+        adjustments: adjustments,
+      ),
     );
-    expect(oslo.asr, DateTime.utc(2026, 12, 21, 12, 7));
+    expect(oslo({}).asr, DateTime.utc(2026, 12, 21, 12, 7));
+    // A saved adjustment is the user's choice, also when it passes Dhuhr.
+    expect(oslo({Prayer.asr: -60}).asr, DateTime.utc(2026, 12, 21, 11, 7));
   });
 }

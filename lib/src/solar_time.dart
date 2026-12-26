@@ -80,10 +80,15 @@ class SolarTime {
   /// Noon sun height, in degrees, below which Asr is solved step by step.
   static const double _lowNoonAltitude = 5;
 
+  /// Height of the sun's centre at noon, in degrees. Just below zero the sun is
+  /// still seen, because the air bends its light, but it casts no true shadow.
+  late final double noonAltitude = _altitudeAt(transit / 24);
+
+  /// Whether the sun barely rises, so Asr can follow noon within minutes.
+  bool get isLowSun => noonAltitude < _lowNoonAltitude;
+
   double afternoon(double shadowLength) {
-    if (_altitudeAt(transit / 24) < _lowNoonAltitude) {
-      return _lowSunAfternoon(shadowLength);
-    }
+    if (isLowSun) return _lowSunAfternoon(shadowLength);
     // TODO source shadow angle calculation
     double tangent = (observer.latitude - solar.declination!).abs();
     double inverse = shadowLength + tan(degreesToRadians(tangent));
@@ -98,7 +103,7 @@ class SolarTime {
   /// height itself and halves the afternoon until the sun is at the angle.
   double _lowSunAfternoon(double shadowLength) {
     final noon = transit / 24;
-    final inverse = shadowLength + 1 / tan(degreesToRadians(_altitudeAt(noon)));
+    final inverse = shadowLength + 1 / tan(degreesToRadians(noonAltitude));
     final angle = radiansToDegrees(atan(1.0 / inverse));
 
     var above = noon;

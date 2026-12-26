@@ -181,6 +181,17 @@ class PrayerTimes {
     DateTime asrTime = TimeComponents(
       asrAngleTime,
     ).utcDate(date.year, date.month, date.day);
+    if (solarToday.isLowSun) {
+      // Asr follows noon at once here, and the minutes a method adds to Dhuhr
+      // can pass it. The user's own adjustments still apply on top.
+      final added = calculationMethod.methodAdjustments;
+      final earliest = dhuhrTime.add(
+        Duration(
+          minutes: (added[Prayer.dhuhr] ?? 0) - (added[Prayer.asr] ?? 0),
+        ),
+      );
+      if (asrTime.isBefore(earliest)) asrTime = earliest;
+    }
 
     DateTime sunriseAfterTime = TimeComponents(
       solarAfter.sunrise,
@@ -403,7 +414,7 @@ class PrayerTimes {
         Prayer.isha,
       });
     }
-    if (usedAsrEmergencyFallback) {
+    if (usedAsrEmergencyFallback || solarToday.noonAltitude <= 0) {
       estimated.add(Prayer.asr);
     }
 
@@ -411,9 +422,6 @@ class PrayerTimes {
     final sunsetRounded = roundToMinutes
         ? sunsetTime.roundedMinute(rounding: rounding)
         : sunsetTime;
-
-    final dhuhr = _adjust(dhuhrTime, dhuhrAdj, roundToMinutes, rounding);
-    final asr = _adjust(asrTime, asrAdj, roundToMinutes, rounding);
 
     return PrayerTimes._(
       date: date,
@@ -431,10 +439,13 @@ class PrayerTimes {
         roundToMinutes,
         calculationMethod.rounding,
       ),
-      dhuhr: dhuhr,
-      // Where the sun barely rises, Asr follows noon at once, and the minutes
-      // a method adds to Dhuhr can pass it.
-      asr: asr.isBefore(dhuhr) ? dhuhr : asr,
+      dhuhr: _adjust(
+        dhuhrTime,
+        dhuhrAdj,
+        roundToMinutes,
+        calculationMethod.rounding,
+      ),
+      asr: _adjust(asrTime, asrAdj, roundToMinutes, calculationMethod.rounding),
       sunset: sunsetRounded,
       maghrib: _adjust(
         maghribTime,
