@@ -412,6 +412,9 @@ class PrayerTimes {
         ? sunsetTime.roundedMinute(rounding: rounding)
         : sunsetTime;
 
+    final dhuhr = _adjust(dhuhrTime, dhuhrAdj, roundToMinutes, rounding);
+    final asr = _adjust(asrTime, asrAdj, roundToMinutes, rounding);
+
     return PrayerTimes._(
       date: date,
       coordinates: coordinates,
@@ -428,13 +431,10 @@ class PrayerTimes {
         roundToMinutes,
         calculationMethod.rounding,
       ),
-      dhuhr: _adjust(
-        dhuhrTime,
-        dhuhrAdj,
-        roundToMinutes,
-        calculationMethod.rounding,
-      ),
-      asr: _adjust(asrTime, asrAdj, roundToMinutes, calculationMethod.rounding),
+      dhuhr: dhuhr,
+      // Where the sun barely rises, Asr follows noon at once, and the minutes
+      // a method adds to Dhuhr can pass it.
+      asr: asr.isBefore(dhuhr) ? dhuhr : asr,
       sunset: sunsetRounded,
       maghrib: _adjust(
         maghribTime,

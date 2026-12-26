@@ -56,3 +56,4 @@
 - Coordinate validation throws consistently (constructor, `fromJson`, `Qibla.qibla`).
 - The high-latitude limit no longer shortens a fixed Isha interval (Umm al-Qura, Qatar), matching adhan-js. With `twilightAngle`, Isha was placed at Maghrib.
 - `DateTime.dayOfYear` counts calendar days, so it is right during daylight-saving time.
+- Asr is solved step by step when the noon sun is less than 5 degrees high. The single correction step could place it hours or days away, above about 66 degrees of latitude.

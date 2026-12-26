@@ -77,12 +77,65 @@ class SolarTime {
     );
   }
 
+  /// Noon sun height, in degrees, below which Asr is solved step by step.
+  static const double _lowNoonAltitude = 5;
+
   double afternoon(double shadowLength) {
+    if (_altitudeAt(transit / 24) < _lowNoonAltitude) {
+      return _lowSunAfternoon(shadowLength);
+    }
     // TODO source shadow angle calculation
     double tangent = (observer.latitude - solar.declination!).abs();
     double inverse = shadowLength + tan(degreesToRadians(tangent));
     double angle = radiansToDegrees(atan(1.0 / inverse));
     return hourAngle(angle, true);
+  }
+
+  /// The same shadow rule for a sun that barely rises.
+  ///
+  /// Its path is almost flat around noon. There the midnight declination and
+  /// the single correction of [hourAngle] miss by hours, so this uses the noon
+  /// height itself and halves the afternoon until the sun is at the angle.
+  double _lowSunAfternoon(double shadowLength) {
+    final noon = transit / 24;
+    final inverse = shadowLength + 1 / tan(degreesToRadians(_altitudeAt(noon)));
+    final angle = radiansToDegrees(atan(1.0 / inverse));
+
+    var above = noon;
+    var below = noon + 0.5;
+    if (_altitudeAt(below) > angle) return double.nan;
+    // 20 halvings of 12 hours leave less than a tenth of a second.
+    for (var i = 0; i < 20; i++) {
+      final middle = (above + below) / 2;
+      if (_altitudeAt(middle) > angle) {
+        above = middle;
+      } else {
+        below = middle;
+      }
+    }
+    return below * 24;
+  }
+
+  /// Sun height in degrees at [day], a fraction of the UTC day.
+  double _altitudeAt(double day) {
+    final siderealTime = solar.apparentSiderealTime + 360.985647 * day;
+    final rightAscension = Astronomical.interpolateAngles(
+      solar.rightAscension!,
+      prevSolar.rightAscension!,
+      nextSolar.rightAscension!,
+      day,
+    )!;
+    final declination = Astronomical.interpolate(
+      solar.declination!,
+      prevSolar.declination!,
+      nextSolar.declination!,
+      day,
+    )!;
+    return Astronomical.altitudeOfCelestialBody(
+      observer.latitude,
+      declination,
+      siderealTime + observer.longitude - rightAscension,
+    );
   }
 
   double hourAngle(double angle, bool afterTransit) {
