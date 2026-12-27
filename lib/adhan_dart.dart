@@ -1,4 +1,4 @@
-// original file - not in use
+export 'package:adhan_dart/src/astronomical.dart';
 export 'package:adhan_dart/src/calculation_method.dart';
 export 'package:adhan_dart/src/coordinates.dart';
 export 'package:adhan_dart/src/extensions.dart';
@@ -11,4 +11,5 @@ export 'package:adhan_dart/src/prayer_times.dart';
 export 'package:adhan_dart/src/qibla.dart';
 export 'package:adhan_dart/src/rounding.dart';
 export 'package:adhan_dart/src/shafaq.dart';
+export 'package:adhan_dart/src/solar_coordinates.dart';
 export 'package:adhan_dart/src/sunnah_times.dart';

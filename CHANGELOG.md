@@ -37,6 +37,8 @@
 - `PrayerTimes.estimatedPrayers` — unmodifiable set of prayers whose times used a safety fallback.
 - `CalculationMethod.morocco` / `Morocco()` preset.
 - `MIGRATION.md` for adhan-js and 1.1.x upgrades.
+- `Qibla.kaaba` holds the position the Qibla points to.
+- `Astronomical` and `SolarCoordinates` are exported, so an app can place the sun with the same formulas.
 - IDL correction in astronomical transit calculation (parity with adhan-js).
 
 ### Changed
@@ -56,4 +58,5 @@
 - Coordinate validation throws consistently (constructor, `fromJson`, `Qibla.qibla`).
 - The high-latitude limit no longer shortens a fixed Isha interval (Umm al-Qura, Qatar), matching adhan-js. With `twilightAngle`, Isha was placed at Maghrib.
 - `DateTime.dayOfYear` counts calendar days, so it is right during daylight-saving time.
+- `DateTime.addDays` moves calendar days. It added 24 hours, so a date at midnight could reach the wrong neighbouring day around a clock change.
 - Asr is solved step by step when the noon sun is less than 5 degrees high. The single correction step could place it hours or days away, above about 66 degrees of latitude.

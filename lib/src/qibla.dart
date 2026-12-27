@@ -13,6 +13,9 @@ import 'package:adhan_dart/src/extensions.dart';
 /// print(qiblaAngle); // prints a value of 28.015999604802534
 /// ```
 class Qibla {
+  /// The position of the Kaaba that [qibla] points to.
+  static final Coordinates kaaba = Coordinates(21.4225241, 39.8261818);
+
   /// The method used to calculate the Qibla direction
   /// returns an angle in degrees that you could place as a mark
   /// on a compass.
@@ -25,7 +28,7 @@ class Qibla {
   static double qibla(Coordinates coordinates) {
     Coordinates.validated(coordinates.latitude, coordinates.longitude);
 
-    final makkah = Coordinates(21.4225241, 39.8261818);
+    final makkah = kaaba;
 
     // Equation from "Spherical Trigonometry For the use of colleges and schools" page 50
     double term1 = (sin(

@@ -20,7 +20,7 @@ enum Prayer {
   fajrAfter;
 
   /// Gets all obligatory prayers in order
-  static List<Prayer> get obligatoryPrayers => [
+  static const List<Prayer> obligatoryPrayers = [
     Prayer.fajr,
     Prayer.dhuhr,
     Prayer.asr,

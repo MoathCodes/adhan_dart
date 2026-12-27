@@ -78,8 +78,23 @@ extension DateTimeExtensions on DateTime {
         1;
   }
 
-  /// Adds [days] days and returns a new `DateTime`.
-  DateTime addDays(int days) => add(Duration(days: days));
+  /// Moves [days] calendar days and keeps the wall-clock time.
+  ///
+  /// Not the same as adding 24 hours: a day with a clock change has 23 or 25,
+  /// so 24 hours after midnight can still be the same day, or skip one.
+  DateTime addDays(int days) {
+    final build = isUtc ? DateTime.utc : DateTime.new;
+    return build(
+      year,
+      month,
+      day + days,
+      hour,
+      minute,
+      second,
+      millisecond,
+      microsecond,
+    );
+  }
 
   /// Adds [minutes] minutes and returns a new `DateTime`.
   DateTime addMinutes(int minutes) => add(Duration(minutes: minutes));
